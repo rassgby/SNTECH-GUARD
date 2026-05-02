@@ -1,3 +1,5 @@
+import React from "react";
+
 const ShieldIcon = () => (
   <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
     <path d="M16 3L4 8v8c0 7.5 5.14 14.5 12 16.5C22.86 30.5 28 23.5 28 16V8L16 3z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/>
@@ -19,14 +21,6 @@ const CompassIcon = () => (
     <circle cx="16" cy="16" r="12" stroke="currentColor" strokeWidth="1.6"/>
     <path d="M21.5 10.5l-4 8-8 4 4-8 8-4z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/>
     <circle cx="16" cy="16" r="1.5" fill="currentColor"/>
-  </svg>
-);
-
-const CertIcon = () => (
-  <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <circle cx="16" cy="13" r="7" stroke="currentColor" strokeWidth="1.6"/>
-    <path d="M11 22l-3 8 8-3.5 8 3.5-3-8" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round"/>
-    <path d="M13 13l2 2 4-4" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/>
   </svg>
 );
 
@@ -82,13 +76,12 @@ export default function Services() {
   return (
     <section className="services" id="services">
       <div className="services-inner">
-
         <div className="services-header">
           <div className="section-tag">Nos services</div>
           <h2 className="services-headline">
             Trois services <span className="blue">disponibles</span>
             <br />
-            aujourd&apos;hui. Un quatrième bientôt.
+            pour vous protéger.
           </h2>
           <p className="services-intro">
             Chaque service répond à un besoin précis. Vous choisissez ce dont
@@ -122,39 +115,7 @@ export default function Services() {
             </div>
           ))}
 
-          {/* Coming soon card */}
-          <div className="svc-card svc-card-soon">
-            <div className="svc-card-top">
-              <div className="svc-icon">
-                <CertIcon />
-              </div>
-              <span className="svc-num-bg">04</span>
-            </div>
-
-            <h3 className="svc-name">
-              <span className="em">Formations</span> avancées{" "}
-              <span className="svc-soon-badge">Bientôt</span>
-            </h3>
-            <p className="svc-desc">
-              Pour les professionnels de l&apos;informatique qui veulent obtenir
-              des certifications reconnues en cybersécurité. Programme en
-              préparation.
-            </p>
-
-            <div className="svc-footer">
-              <div className="svc-tags">
-                <span className="svc-tag">Certifications</span>
-                <span className="svc-tag">Pro IT</span>
-              </div>
-              <div className="svc-outcome svc-outcome-soon">En cours de préparation</div>
-            </div>
-
-            <div className="svc-arrow svc-arrow-soon">
-              <span>→</span>
-            </div>
-          </div>
         </div>
-
       </div>
     </section>
   );
