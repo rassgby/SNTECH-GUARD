@@ -6,7 +6,6 @@ export default function Navigation() {
         <span className="logo-bracket">]</span>
       </div>
       <div className="nav-links">
-        <a href="#mission">Qui sommes-nous</a>
         <a href="#services">Services</a>
         <a href="#approche">Méthode</a>
         <a href="#contact" className="nav-cta">

@@ -2,12 +2,6 @@ export default function Hero() {
   return (
     <section className="hero">
       <div className="hero-left" style={{ maxWidth: "100%" }}>
-        <div className="hero-meta">
-          <span className="pill pill-blue">● Disponible</span>
-          <span className="pill">Cybersécurité</span>
-          <span className="pill">Dakar · Sénégal</span>
-        </div>
-
         <h1 className="hero-title">
           <span className="word-reveal">
             <span>Protégez</span>
@@ -44,25 +38,6 @@ export default function Hero() {
           <a href="#services" className="btn btn-ghost">
             Voir nos services
           </a>
-        </div>
-
-        <div className="hero-footer">
-          <div className="stat-item">
-            <div className="label">Nos services</div>
-            <div className="value">
-              <span className="accent">03</span> piliers
-            </div>
-          </div>
-          <div className="stat-item">
-            <div className="label">Notre méthode</div>
-            <div className="value">Sur-mesure</div>
-          </div>
-          <div className="stat-item">
-            <div className="label">Notre veille</div>
-            <div className="value">
-              24<span className="accent">/</span>7
-            </div>
-          </div>
         </div>
       </div>
     </section>
