@@ -132,9 +132,6 @@ export default function AuditsSecurite() {
           {/* <div className="section-tag" style={{ justifyContent: "center" }}>
             Catalogue
           </div> */}
-          <h2 className="ap-headline">
-            Audits de <span className="gold">sécurité</span>.
-          </h2>
           <p className="ap-intro">
             Trois niveaux d'audit pour évaluer, sécuriser et renforcer votre
             système d'information selon la maturité de votre organisation.

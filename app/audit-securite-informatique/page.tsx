@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import AuditHero from "@/components/AuditHero";
 import AuditsSecurite from "@/components/AuditsSecurite";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
@@ -20,12 +20,7 @@ export default function AuditSecuriteInformatiquePage() {
     <>
       <Navigation />
 
-      <section className="page-breadcrumb">
-        <div className="page-breadcrumb-inner">
-          {/* <Link href="/">← Retour à l'accueil</Link> */}
-        </div>
-      </section>
-
+      <AuditHero />
       <AuditsSecurite />
       <CTA />
       <Footer />

@@ -172,17 +172,19 @@ export default function FormationsSensibilisation() {
         <span>{x.duration}</span>
       </div>
       <p className="fm-hook">{x.hook}</p>
-      <p className="fm-line">
-        <strong>Pour qui :</strong> {x.target}
-      </p>
-      <div className="fm-cert">
-        <strong>Résultat :</strong>
-        <br />
-        {x.cert}
-      </div>
       <details className="fm-details">
-        <summary>Prérequis et validité</summary>
-        <p>{x.prereq}</p>
+        <summary>Voir le détail</summary>
+        <p>
+          <strong>Pour qui :</strong> {x.target}
+        </p>
+        <div className="fm-cert">
+          <strong>Résultat :</strong>
+          <br />
+          {x.cert}
+        </div>
+        <p>
+          <strong>Prérequis :</strong> {x.prereq}
+        </p>
         <p>
           <strong>Validité :</strong> {x.validity}
         </p>
@@ -207,20 +209,21 @@ export default function FormationsSensibilisation() {
       <div className="fm-meta">
         <span>{x.level}</span>
       </div>
-      <p className="fm-line">
-        <strong>Public cible :</strong> {x.target}
-      </p>
-      <p className="fm-line">
-        <strong>Objectif :</strong> {x.objective}
-      </p>
-      <p className="fm-line">
-        <strong>Bénéfice entreprise :</strong> {x.benefit}
-      </p>
-      <div className="fm-cert">
-        <strong>Certification / validation :</strong>
-        <br />
-        {x.cert}
-      </div>
+      <p className="fm-hook">{x.objective}</p>
+      <details className="fm-details">
+        <summary>Voir le détail</summary>
+        <p>
+          <strong>Public cible :</strong> {x.target}
+        </p>
+        <p>
+          <strong>Bénéfice entreprise :</strong> {x.benefit}
+        </p>
+        <div className="fm-cert">
+          <strong>Certification / validation :</strong>
+          <br />
+          {x.cert}
+        </div>
+      </details>
       <label className="fm-choose">
         <input
           type="checkbox"
@@ -245,13 +248,9 @@ export default function FormationsSensibilisation() {
           <div className="section-tag" style={{ justifyContent: "center" }}>
             Catalogue de Formations
           </div>
-          <h2 className="fs-headline">
-            Anticiper les menaces. <span className="gold">Renforcer la confiance.</span>
-          </h2>
           <p className="fs-intro">
-            Des programmes de sensibilisation, des formations techniques et des parcours de
-            gouvernance pour aider les entreprises et les institutions à protéger leurs
-            informations, sécuriser leurs infrastructures et mieux décider face aux risques cyber.
+            Sensibilisation, formations techniques et gouvernance, pour protéger vos équipes et
+            vos infrastructures.
           </p>
           <div className="fm-brandpills">
             {["Cisco", "Fortinet", "Palo Alto Networks", "Microsoft", "F5", "ISO/IEC 27001", "VMware", "Cyber Resilience"].map(
@@ -292,10 +291,7 @@ export default function FormationsSensibilisation() {
               <h3>
                 Choisissez votre pack, <span className="gold">puis vos options.</span>
               </h3>
-              <p>
-                Chaque formation est indépendante : prenez une option ou plusieurs, dans un ou
-                plusieurs packs. Rappelez la référence (ex. SUTURA-01) dans votre demande de devis.
-              </p>
+              <p>Chaque formation est indépendante : cochez une ou plusieurs options.</p>
             </div>
 
             <div className="fm-chips">
@@ -319,7 +315,6 @@ export default function FormationsSensibilisation() {
                     <h3>
                       {p.id} — {p.head}
                     </h3>
-                    <p>{p.tag}</p>
                   </div>
                   <div className="fm-badges">
                     {p.brands.map((b) => (
@@ -346,12 +341,7 @@ export default function FormationsSensibilisation() {
               <h3>
                 Catalogue de formations <span className="gold">en cybersécurité.</span>
               </h3>
-              <p>
-                Choisissez une marque pour n&apos;afficher que ses formations, ou gardez « Toutes les
-                marques » pour tout voir. Les certifications cibles sont indicatives : le parcours
-                exact dépend des prérequis, de la version du programme et de l&apos;organisme de
-                certification.
-              </p>
+              <p>Filtrez par marque ou recherchez une formation.</p>
             </div>
 
             <input
@@ -413,11 +403,7 @@ export default function FormationsSensibilisation() {
               <h3>
                 Un parcours adapté à <span className="gold">votre maturité cyber.</span>
               </h3>
-              <p>
-                Nous pouvons combiner sensibilisation, montée en compétences techniques,
-                gouvernance et préparation à la continuité pour construire un parcours cohérent
-                selon vos enjeux.
-              </p>
+              <p>Sensibilisation, compétences techniques, gouvernance et continuité, selon vos enjeux.</p>
             </div>
             <div className="fm-steps">
               {STEPS.map((s) => (

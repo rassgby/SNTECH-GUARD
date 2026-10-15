@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
+import { Cormorant_Garamond, Inter, JetBrains_Mono, Playfair_Display } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 
@@ -18,6 +18,14 @@ const jetbrainsMono = JetBrains_Mono({
 const playfair = Playfair_Display({
   subsets: ["latin"],
   variable: "--font-playfair",
+  display: "swap",
+});
+
+const cormorant = Cormorant_Garamond({
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["600"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
@@ -218,7 +226,7 @@ export default function RootLayout({
   return (
     <html
       lang="fr"
-      className={`${inter.variable} ${jetbrainsMono.variable} ${playfair.variable}`}
+      className={`${inter.variable} ${jetbrainsMono.variable} ${playfair.variable} ${cormorant.variable}`}
     >
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />

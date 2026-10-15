@@ -425,7 +425,7 @@ export const COURSES: Course[] = [
 export const PACKS: PackInfo[] = [
   {
     "id": "SUTURA",
-    "head": "Des infrastructures solides, des équipes opérationnelles",
+    "head": "Réseaux et systèmes",
     "tag": "Un réseau qui tombe, c’est une entreprise à l’arrêt. Formez ceux qui le font tourner.",
     "count": 2,
     "brands": [
@@ -435,7 +435,7 @@ export const PACKS: PackInfo[] = [
   },
   {
     "id": "TERANGA",
-    "head": "Une longueur d’avance sur les attaquants",
+    "head": "Sécurité offensive et cloud",
     "tag": "Pour bien défendre, il faut savoir comment on attaque.",
     "count": 3,
     "brands": [
@@ -446,7 +446,7 @@ export const PACKS: PackInfo[] = [
   },
   {
     "id": "FANGA",
-    "head": "Des services toujours disponibles, toujours protégés",
+    "head": "Pare-feu et applications",
     "tag": "Chaque minute d’indisponibilité coûte. Maîtrisez vos pare-feu et vos applications critiques.",
     "count": 2,
     "brands": [
@@ -456,7 +456,7 @@ export const PACKS: PackInfo[] = [
   },
   {
     "id": "YOON",
-    "head": "Transformez la conformité en avantage concurrentiel",
+    "head": "Conformité ISO 27001",
     "tag": "Une norme reconnue rassure vos clients, vos partenaires et vos régulateurs.",
     "count": 2,
     "brands": [
@@ -465,7 +465,7 @@ export const PACKS: PackInfo[] = [
   },
   {
     "id": "PALO ALTO",
-    "head": "La référence mondiale du pare-feu nouvelle génération",
+    "head": "Pare-feu nouvelle génération",
     "tag": "Du premier pas à l’expertise, choisissez votre niveau.",
     "count": 3,
     "brands": [
@@ -474,7 +474,7 @@ export const PACKS: PackInfo[] = [
   },
   {
     "id": "XAM-XAM",
-    "head": "Vos collaborateurs, votre première ligne de défense",
+    "head": "Sensibilisation des équipes",
     "tag": "La plupart des attaques démarrent par un simple clic. Un employé formé arrête l’attaque avant qu’elle ne commence.",
     "count": 2,
     "brands": [
@@ -483,7 +483,7 @@ export const PACKS: PackInfo[] = [
   },
   {
     "id": "KILIFA",
-    "head": "Dirigez en connaissance de cause",
+    "head": "Dirigeants et gouvernance",
     "tag": "La cybersécurité est une décision de direction, pas seulement un sujet technique.",
     "count": 3,
     "brands": [

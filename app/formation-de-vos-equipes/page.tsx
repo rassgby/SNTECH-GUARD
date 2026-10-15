@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import Footer from "@/components/Footer";
+import FormationHero from "@/components/FormationHero";
 import FormationsSensibilisation from "@/components/FormationsSensibilisation";
 import Navigation from "@/components/Navigation";
 import RevealOnScroll from "@/components/RevealOnScroll";
@@ -19,12 +19,7 @@ export default function FormationDeVosEquipesPage() {
     <>
       <Navigation />
 
-      <section className="page-breadcrumb">
-        <div className="page-breadcrumb-inner">
-          {/* <Link href="/">← Retour à l'accueil</Link> */}
-        </div>
-      </section>
-
+      <FormationHero />
       <FormationsSensibilisation />
       <Footer />
       <RevealOnScroll />

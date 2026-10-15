@@ -1,22 +1,81 @@
+"use client";
+
+import { useState } from "react";
+
+const EMAIL = "contactservice@sntechguardcom.com";
+const MAX_CV = 4 * 1024 * 1024;
+
+const PERKS = [
+  {
+    title: "Mission qui a du sens",
+    icon: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />,
+  },
+  {
+    title: "Environnement de croissance",
+    icon: (
+      <>
+        <circle cx="12" cy="12" r="10" />
+        <path d="M12 8v4l3 3" />
+      </>
+    ),
+  },
+  {
+    title: "Équipe soudée",
+    icon: (
+      <>
+        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+        <circle cx="9" cy="7" r="4" />
+        <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" />
+      </>
+    ),
+  },
+  {
+    title: "Projets concrets",
+    icon: <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />,
+  },
+];
+
 export default function Rejoindre() {
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
+  const [fileName, setFileName] = useState("");
+
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const form = e.currentTarget;
+    const data = new FormData(form);
+    const cv = data.get("cv");
+    if (cv instanceof File && cv.size > MAX_CV) {
+      setError("Le CV dépasse 4 Mo.");
+      setStatus("error");
+      return;
+    }
+    setStatus("sending");
+    setError("");
+    try {
+      const res = await fetch("/api/candidature", { method: "POST", body: data });
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({}));
+        throw new Error(j.error || String(res.status));
+      }
+      setStatus("sent");
+      setFileName("");
+      form.reset();
+    } catch (err) {
+      setError(err instanceof Error && err.message && !/^\d+$/.test(err.message) ? err.message : "");
+      setStatus("error");
+    }
+  };
+
   return (
     <section className="rejoindre-section" id="rejoindre">
       <div className="rejoindre-inner">
-
         <div className="section-tag" style={{ marginBottom: "24px" }}>Carrières</div>
 
         <div className="rejoindre-card">
-
-          {/* Ornement de fond */}
           <div className="rejoindre-bg-orb" aria-hidden="true" />
 
-          {/* Colonne gauche */}
           <div className="rejoindre-left">
-            {/* <div className="rejoindre-badge">
-              <span className="rejoindre-dot" />
-              Recrutement ouvert
-            </div> */}
-
             <h2 className="rejoindre-title">
               Vous voulez bâtir<br />
               la cybersécurité<br />
@@ -28,69 +87,64 @@ export default function Rejoindre() {
               Que vous soyez expert ou en reconversion, si la sécurité numérique vous anime — votre place est ici.
             </p>
 
-            <a
-              href="mailto:contactservice@sntechguardcom.com?subject=Candidature%20spontanée%20–%20SNTECH%20GUARD"
-              className="rejoindre-cta"
-            >
-              Envoyer ma candidature
-              <span className="arrow">→</span>
-            </a>
+            <ul className="rejoindre-perks">
+              {PERKS.map((p) => (
+                <li key={p.title}>
+                  <span className="rejoindre-perk-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                      {p.icon}
+                    </svg>
+                  </span>
+                  {p.title}
+                </li>
+              ))}
+            </ul>
           </div>
 
-          {/* Colonne droite — atouts */}
           <div className="rejoindre-right">
-            {[
-              {
-                icon: (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                  </svg>
-                ),
-                title: "Mission qui a du sens",
-                desc: "Protéger les entreprises africaines contre les cybermenaces.",
-              },
-              {
-                icon: (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <path d="M12 8v4l3 3"/>
-                  </svg>
-                ),
-                title: "Environnement de croissance",
-                desc: "Montez en compétences aux côtés d'une équipe technique exigeante.",
-              },
-              {
-                icon: (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
-                    <circle cx="9" cy="7" r="4"/>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
-                  </svg>
-                ),
-                title: "Équipe soudée",
-                desc: "Une culture d'entraide, de rigueur et de fierté collective.",
-              },
-              {
-                icon: (
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
-                  </svg>
-                ),
-                title: "Projets concrets",
-                desc: "Audits réels, formations terrain, impact mesurable dès le premier jour.",
-              },
-            ].map((item) => (
-              <div className="rejoindre-perk" key={item.title}>
-                <div className="rejoindre-perk-icon">{item.icon}</div>
-                <div>
-                  <div className="rejoindre-perk-title">{item.title}</div>
-                  <div className="rejoindre-perk-desc">{item.desc}</div>
-                </div>
+            <form className="rj-form" onSubmit={onSubmit}>
+              <h3 className="rj-form-title">Envoyer ma candidature</h3>
+              <input name="name" type="text" placeholder="Nom et prénom" autoComplete="name" required />
+              <div className="rj-row">
+                <input name="email" type="email" placeholder="Email" autoComplete="email" required />
+                <input name="phone" type="tel" placeholder="Téléphone" autoComplete="tel" />
               </div>
-            ))}
+              <input name="role" type="text" placeholder="Poste ou domaine visé" />
+              <textarea name="message" placeholder="Parlez-nous de votre parcours et de ce qui vous motive…" />
+              <label className="rj-file">
+                <input
+                  name="cv"
+                  type="file"
+                  accept=".pdf,.doc,.docx,application/pdf,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+                  onChange={(e) => setFileName(e.target.files?.[0]?.name ?? "")}
+                />
+                <span className="rj-file-btn">Joindre mon CV</span>
+                <span className="rj-file-name">{fileName || "PDF, DOC ou DOCX · 4 Mo max (facultatif)"}</span>
+              </label>
+              <input
+                name="website"
+                type="text"
+                tabIndex={-1}
+                autoComplete="off"
+                aria-hidden="true"
+                className="fm-hp"
+              />
+              <button className="rejoindre-cta" type="submit" disabled={status === "sending"}>
+                {status === "sending" ? "Envoi en cours…" : "Envoyer ma candidature"}
+                <span className="arrow">→</span>
+              </button>
+              {status === "sent" && (
+                <p className="fm-status fm-status-ok" role="status">
+                  Merci ! Votre candidature a bien été envoyée. Nous revenons vers vous rapidement.
+                </p>
+              )}
+              {status === "error" && (
+                <p className="fm-status fm-status-err" role="alert">
+                  {error || "L'envoi a échoué."} Réessayez ou écrivez-nous à {EMAIL}.
+                </p>
+              )}
+            </form>
           </div>
-
         </div>
       </div>
 
@@ -248,6 +302,100 @@ export default function Rejoindre() {
           font-size: .85rem;
           color: var(--muted);
           line-height: 1.5;
+        }
+
+        /* Atouts compacts */
+        .rejoindre-perks {
+          list-style: none;
+          margin: 8px 0 0;
+          padding: 0;
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 12px 20px;
+        }
+        .rejoindre-perks li {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          font-size: .88rem;
+          font-weight: 600;
+          color: var(--ink);
+        }
+
+        .rejoindre-perks .rejoindre-perk-icon { width: 34px; height: 34px; border-radius: 10px; }
+
+        /* Formulaire */
+        .rj-form {
+          display: grid;
+          gap: 12px;
+          padding: clamp(20px, 2.4vw, 32px);
+          background: #ffffff;
+          border: 1px solid var(--line-soft);
+          border-radius: 16px;
+          box-shadow: 0 4px 16px rgba(14,14,16,.04);
+        }
+        .rj-form-title {
+          margin: 0 0 4px;
+          font-family: var(--font-display);
+          font-size: 1.25rem;
+          font-weight: 600;
+          color: var(--ink);
+        }
+        .rj-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .rj-form input[type="text"],
+        .rj-form input[type="email"],
+        .rj-form input[type="tel"],
+        .rj-form textarea {
+          width: 100%;
+          background: #fff;
+          border: 1px solid var(--line);
+          border-radius: 12px;
+          color: var(--ink);
+          font-family: var(--font-sans);
+          font-size: 14px;
+          padding: 13px 16px;
+          transition: border-color .2s, box-shadow .2s;
+        }
+        .rj-form textarea { min-height: 110px; resize: vertical; }
+        .rj-form input:focus,
+        .rj-form textarea:focus {
+          outline: none;
+          border-color: var(--gold);
+          box-shadow: 0 0 0 3px var(--gold-glow);
+        }
+        .rj-file {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          cursor: pointer;
+        }
+        .rj-file input { position: absolute; width: 1px; height: 1px; opacity: 0; pointer-events: none; }
+        .rj-file:focus-within .rj-file-btn { box-shadow: 0 0 0 3px var(--gold-glow); }
+        .rj-file-btn {
+          flex-shrink: 0;
+          font-size: 13px;
+          font-weight: 600;
+          color: var(--gold-strong);
+          background: var(--gold-tint);
+          border: 1px solid var(--gold-soft);
+          border-radius: 999px;
+          padding: 9px 16px;
+          transition: background .2s;
+        }
+        .rj-file:hover .rj-file-btn { background: var(--gold-soft); }
+        .rj-file-name {
+          font-size: 12.5px;
+          color: var(--muted);
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        .rj-form .rejoindre-cta { border: 0; cursor: pointer; font-family: inherit; justify-self: start; margin-top: 4px; }
+        .rj-form .rejoindre-cta:disabled { opacity: .6; cursor: wait; transform: none; }
+        @media (max-width: 520px) {
+          .rj-row { grid-template-columns: 1fr; }
+          .rejoindre-perks { grid-template-columns: 1fr; }
+          .rj-file { flex-wrap: wrap; }
         }
 
         /* Responsive */
