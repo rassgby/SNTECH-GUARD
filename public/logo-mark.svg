@@ -1,0 +1,18 @@
+<svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="lg-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0e0e10"/>
+      <stop offset="100%" stop-color="#2a2418"/>
+    </linearGradient>
+    <linearGradient id="lg-shield" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff7d8"/>
+      <stop offset="50%" stop-color="#c9a14a"/>
+      <stop offset="100%" stop-color="#7a5618"/>
+    </linearGradient>
+  </defs>
+  <rect width="40" height="40" rx="9" fill="url(#lg-bg)"/>
+  <path d="M20 7L8 12v8.5c0 7.4 5.13 14.4 12 16.5 6.87-2.1 12-9.1 12-16.5V12L20 7z"
+        fill="none" stroke="url(#lg-shield)" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M14 20.5l4.2 4.2L26.5 16"
+        fill="none" stroke="#c9a14a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
