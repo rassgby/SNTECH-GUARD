@@ -250,7 +250,7 @@ export default function FormationsSensibilisation() {
           </div>
           <p className="fs-intro">
             Sensibilisation, formations techniques et gouvernance, pour protéger vos équipes et
-            vos infrastructures. Accompagnement de bout en bout jusqu&apos;à la certification*.
+            vos infrastructures. Préparation aux certifications professionnelles*.
           </p>
           <div className="fm-brandpills">
             {["Cisco", "Fortinet", "Palo Alto Networks", "Microsoft", "F5", "ISO/IEC 27001", "VMware", "Cyber Resilience"].map(
@@ -260,9 +260,10 @@ export default function FormationsSensibilisation() {
             )}
           </div>
           <p className="fs-note">
-            * Nous assurons l&apos;accompagnement et la préparation de bout en bout jusqu&apos;à
-            l&apos;obtention de la certification. La certification elle-même est délivrée par
-            l&apos;éditeur ou l&apos;organisme certificateur, pas par SNTECH GUARD.
+            * SNTECH GUARD vous forme et vous prépare aux certifications professionnelles visées.
+            L’inscription à l’examen reste à votre initiative auprès de l’organisme certificateur,
+            nous restons à vos côtés pour vous guider et vous soutenir dans vos démarches jusqu’à
+            l’examen.
           </p>
         </div>
 
