@@ -1175,6 +1175,13 @@ nav.nav-scrolled {
   max-width: 650px;
   margin: 0 auto;
 }
+.fs-note {
+  max-width: 650px;
+  margin: 18px auto 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: var(--muted);
+}
 
 /* ============================================================
    FORMATIONS SENSIBILISATION — NEW LUXURY CARDS DESIGN (.fc-*)
